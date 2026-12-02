@@ -90,26 +90,26 @@ SETUPS: Final = Setups(
             Setup.HOME: Layout(
                 frozendict(
                     {
-                        TERMINAL: (Position(0, Role.MAIN, FULL),),
-                        CLAUDE: (Position(0, Role.MAIN, FULL),),
-                        PinnedApp.TEAMS: (Position(0, Role.LAPTOP, FULL),),
-                        EDGE: (Position(1, Role.MAIN, FULL),),
-                        PinnedApp.OUTLOOK: (Position(1, Role.LAPTOP, FULL),),
+                        CLAUDE: (Position(0, Role.LAPTOP, FULL),),
+                        TERMINAL: (Position(1, Role.MAIN, FULL),),
+                        PinnedApp.TEAMS: (Position(1, Role.LAPTOP, FULL),),
+                        EDGE: (Position(2, Role.MAIN, FULL),),
+                        PinnedApp.OUTLOOK: (Position(2, Role.LAPTOP, FULL),),
                     }
                 ),
-                others=Position(2, Role.MAIN, FULL),
+                others=Position(3, Role.MAIN, FULL),
             ),
             Setup.WORK: Layout(
                 frozendict(
                     {
-                        TERMINAL: (Position(0, Role.SIDE, FULL),),
-                        EDGE: (Position(0, Role.ABOVE, FULL),),
-                        CLAUDE: (Position(0, Role.LAPTOP, FULL),),
-                        PinnedApp.OUTLOOK: (Position(1, Role.ABOVE, FULL),),
-                        PinnedApp.TEAMS: (Position(1, Role.SIDE, FULL),),
+                        CLAUDE: (Position(0, Role.ABOVE, FULL),),
+                        TERMINAL: (Position(1, Role.SIDE, FULL),),
+                        EDGE: (Position(1, Role.ABOVE, FULL),),
+                        PinnedApp.OUTLOOK: (Position(2, Role.ABOVE, FULL),),
+                        PinnedApp.TEAMS: (Position(2, Role.SIDE, FULL),),
                     }
                 ),
-                others=Position(1, Role.LAPTOP, FULL),
+                others=Position(2, Role.LAPTOP, FULL),
             ),
         }
     ),
