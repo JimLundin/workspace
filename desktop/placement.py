@@ -78,6 +78,7 @@ SETUPS: Final = Setups(
                 frozendict(
                     {
                         TERMINAL: (Position(0, Role.LAPTOP, FULL),),
+                        CLAUDE: (Position(0, Role.LAPTOP, FULL),),
                         EDGE: (Position(1, Role.LAPTOP, FULL),),
                         PinnedApp.TEAMS: (Position(2, Role.LAPTOP, FULL),),
                         PinnedApp.OUTLOOK: (Position(3, Role.LAPTOP, FULL),),
@@ -90,6 +91,7 @@ SETUPS: Final = Setups(
                 frozendict(
                     {
                         TERMINAL: (Position(0, Role.MAIN, FULL),),
+                        CLAUDE: (Position(0, Role.MAIN, FULL),),
                         PinnedApp.TEAMS: (Position(0, Role.LAPTOP, FULL),),
                         EDGE: (Position(1, Role.MAIN, FULL),),
                         PinnedApp.OUTLOOK: (Position(1, Role.LAPTOP, FULL),),
