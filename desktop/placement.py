@@ -77,14 +77,14 @@ SETUPS: Final = Setups(
             Setup.LAPTOP_ONLY: Layout(
                 frozendict(
                     {
-                        TERMINAL: (Position(0, Role.LAPTOP, FULL),),
                         CLAUDE: (Position(0, Role.LAPTOP, FULL),),
-                        EDGE: (Position(1, Role.LAPTOP, FULL),),
-                        PinnedApp.TEAMS: (Position(2, Role.LAPTOP, FULL),),
-                        PinnedApp.OUTLOOK: (Position(3, Role.LAPTOP, FULL),),
+                        TERMINAL: (Position(1, Role.LAPTOP, FULL),),
+                        EDGE: (Position(2, Role.LAPTOP, FULL),),
+                        PinnedApp.TEAMS: (Position(3, Role.LAPTOP, FULL),),
+                        PinnedApp.OUTLOOK: (Position(4, Role.LAPTOP, FULL),),
                     }
                 ),
-                others=Position(4, Role.LAPTOP, FULL),
+                others=Position(5, Role.LAPTOP, FULL),
                 side_by_side=2,
             ),
             Setup.HOME: Layout(
