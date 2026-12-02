@@ -118,10 +118,10 @@ LAYERS: Final[frozendict[Layer, Board[Binding]]] = frozendict({
     ),
     Layer.APPS: Board(
         top=      Row((_Q,              _W,                    _F,                    _P,                    _B),
-                      (Tool.PLACEMENT_PAUSE, Tool.DESKTOP_1,   Tool.DESKTOP_2,        Tool.DESKTOP_3,        Tool.DESKTOP_4)),
+                      (Tool.DESKTOP_1,  Tool.DESKTOP_2,        Tool.DESKTOP_3,        Tool.DESKTOP_4,        Tool.DESKTOP_5)),
         home=     Row((BLANK,           _R,                    BLANK,                 BLANK,                 BLANK),
                       (Tool.ZOOM,       Tool.FOCUS_LEFT,       Tool.FOCUS_DOWN,       Tool.FOCUS_UP,         Tool.FOCUS_RIGHT)),
-        bottom=   Row((BLANK,           BLANK,                 Tool.WINDOW_SWITCHER,  Tool.PLACE_NOW,        BLANK),
+        bottom=   Row((BLANK,           Tool.PLACEMENT_PAUSE,  Tool.WINDOW_SWITCHER,  Tool.PLACE_NOW,        BLANK),
                       (Tool.LAYER_DOWN, Tool.DICTATE,          Tool.LAYER_UP,         Tool.COPY_TRANSCRIPT,  Tool.DICTATE_TOGGLE)),
         thumbs=Thumbs((                                        BLANK,                 Tool.MEETING_TOGGLE,   BLANK),
                       (BLANK,           BLANK,                 BLANK)),
