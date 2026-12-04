@@ -18,7 +18,7 @@ its windows fill them in order and any beyond the last share that place.
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Laptop only (two side by side, then layers) | None | Claude | Terminal | Edge | Teams | Outlook | Others |
 | Home | 3840×2160 (MAIN) | Laptop: Claude. MAIN: Edge | MAIN: Terminal. Laptop: Teams | MAIN: others. Laptop: Outlook | | | |
-| Work | 2560×1440 (ABOVE), 1440×2560 (SIDE) | ABOVE: Claude. SIDE: Edge. Laptop: Teams | ABOVE: Outlook. SIDE: Terminal, its windows stacked. Laptop: others | | | | |
+| Work | 2560×1440 (ABOVE), 1440×2560 (SIDE) | ABOVE: Edge. SIDE: Claude. Laptop: Teams | ABOVE: Outlook. SIDE: Terminal, its windows stacked. Laptop: others | | | | |
 
 `desktop/placement.py` declares these places. Every app a layout doesn't name
 goes to its place for others, where the windows of all such apps share the

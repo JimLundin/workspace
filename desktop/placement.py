@@ -102,8 +102,8 @@ SETUPS: Final = Setups(
             Setup.WORK: Layout(
                 frozendict(
                     {
-                        CLAUDE: (Position(0, Role.ABOVE, FULL),),
-                        EDGE: (Position(0, Role.SIDE, FULL),),
+                        CLAUDE: (Position(0, Role.SIDE, FULL),),
+                        EDGE: (Position(0, Role.ABOVE, FULL),),
                         PinnedApp.TEAMS: (Position(0, Role.LAPTOP, FULL),),
                         TERMINAL: (Position(1, Role.SIDE, FULL),),
                         PinnedApp.OUTLOOK: (Position(1, Role.ABOVE, FULL),),
