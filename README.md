@@ -73,6 +73,9 @@ cycled.
 | **'** | Dictation on or off |
 | thumb **C** | Start or stop a meeting recording |
 
+With the work monitors connected, **9 0** switch to its two desktops; **8 + ´**
+have no desktop action. Home and laptop-only keep **8 9 0 + ´**.
+
 While the Charybdis Nano keyboard (USB `A8F8:1832`) is connected, the layout
 pauses and keeps English (US). Its Tab thumb is the Charybdis's Apps key: set
 it in VIA to `MT(MOD_RALT, KC_TAB)`, so a tap types Tab and a hold sends Right
@@ -114,6 +117,10 @@ App keys focus the app, cycle its windows, or start it.
 | Apps **.** | Copy speech |
 | Apps **/** | Dictate toggle |
 | Apps **Space** | Record |
+
+At work, **Apps L** and **Apps U** switch to the first and second desktops;
+**Apps J**, **Apps Y** and **Apps '** have no desktop action. The key map and
+pager hints follow the connected setup.
 
 Workspace keeps the Windows taskbar hidden while it runs, and restores it when
 it exits or crashes. The Windows key opens Start as usual.

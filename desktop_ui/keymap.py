@@ -1,9 +1,10 @@
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from enum import Enum, auto
 from typing import Final
 
 from contracts.hotkeys import ROUTES, Route
 from contracts.members import every_member
+from desktop_ui.desktop_keys import DesktopKeys
 from keyboard.actions import BLANK, Binding, Chord, Layer, TapHold
 from keyboard.bindings import Bindings, Unmapped
 from keyboard.chords import Chords
@@ -170,6 +171,26 @@ class KeyboardView:
                 for target, letter in reached
                 if target is not None
             ),
+        )
+
+    def for_desktops(self, keys: DesktopKeys) -> KeyboardView:
+        def rebound(binding: Binding) -> Binding:
+            return (
+                (keys.tool(binding) or BLANK)
+                if isinstance(binding, Tool)
+                else binding
+            )
+
+        return replace(
+            self,
+            bindings=replace(
+                self.bindings,
+                table=frozendict(
+                    (layer, tuple(rebound(binding) for binding in bindings))
+                    for layer, bindings in self.bindings.table.items()
+                ),
+            ),
+            letters=keys.letters(self.letters),
         )
 
     def shortcut(self, tool: Tool) -> Shortcut | None:

@@ -9,6 +9,7 @@ from contracts.hotkeys import ROUTES, Route
 from contracts.recording_state import RecordingAction, RecordingState
 from contracts.status import Job, State
 from desktop_ui.bar_events import DictationShown, JobShown, RecordingShown
+from desktop_ui.desktop_keys import DesktopKeys
 from desktop_ui.dictation_marker import (
     UNFOUND,
     FindAnchor,
@@ -188,6 +189,16 @@ class DesktopState:
     layout: LayoutState | None = None
     """What the layout last reported; None until it does."""
     marker: MarkerState = field(default_factory=MarkerState)
+    desktop_keys: DesktopKeys = field(default_factory=DesktopKeys)
+
+
+@dataclass(frozen=True, slots=True)
+class DesktopKeysChanged:
+    keys: DesktopKeys
+
+
+@dataclass(frozen=True, slots=True)
+class RefreshKeymap: ...
 
 
 @dataclass(frozen=True, slots=True)
@@ -272,7 +283,8 @@ class DictationFailed:
 
 
 type Fact = (
-    VoiceShown
+    DesktopKeysChanged
+    | VoiceShown
     | JobChanged
     | Notified
     | RecordingChanged
@@ -455,6 +467,7 @@ class OpenLogs:
 
 type Effect = (
     Instruction
+    | RefreshKeymap
     | Log
     | TrayNotify
     | TrayShow
@@ -539,13 +552,17 @@ def _requested(request: Target, *, down: bool) -> Iterator[Effect]:
 
 
 def _controlled(
-    action: ControlAction | None, overlay: OverlayState
+    action: ControlAction | None, overlay: OverlayState, keys: DesktopKeys
 ) -> Iterator[Effect]:
     match action:
         case PhysicalKey():
             yield PressedKeys(overlay.pressed, reset=action.reset)
         case FeatureRequest(request=request, down=down):
-            yield from _requested(request, down=down)
+            target = (
+                keys.tool(request) if isinstance(request, Tool) else request
+            )
+            if target is not None:
+                yield from _requested(target, down=down)
         case None:
             pass
         case _:
@@ -611,6 +628,9 @@ def _reacted(
     state: DesktopState, after: DesktopState, fact: Fact
 ) -> Iterator[Effect]:
     match fact:
+        case DesktopKeysChanged():
+            if state.desktop_keys != after.desktop_keys:
+                yield RefreshKeymap()
         case VoiceShown():
             yield from _marked(state.marker, after.marker)
             yield TrayShow(tray_state(after.shown))
@@ -637,7 +657,7 @@ def _reacted(
         case MenuChosen(choice):
             yield from _chosen(choice)
         case Controlled(action):
-            yield from _controlled(action, after.overlay)
+            yield from _controlled(action, after.overlay, after.desktop_keys)
         case Indicated(code):
             yield Indicate(indicated(code, state.overlay)[0])
             yield ShowOverlay(after.overlay)
@@ -674,6 +694,8 @@ def _marked(state: MarkerState, after: MarkerState) -> Iterator[Effect]:
 
 def _remembered(state: DesktopState, fact: Fact) -> DesktopState:
     match fact:
+        case DesktopKeysChanged(keys):
+            return replace(state, desktop_keys=keys)
         case VoiceShown(shown):
             return replace(
                 state,

@@ -11,6 +11,7 @@ lazy import os
 lazy from PySide6 import QtCore, QtGui
 
 from cell import Cell
+from desktop_ui.desktop_keys import DesktopKeys
 from desktop_ui.qt_runtime import prepare
 lazy import desktop_ui.components.appearance
 lazy import protocol
@@ -112,6 +113,7 @@ class BarActions:
     problem: Callable[[str], None]
     tool: Callable[[Tool], None]
     warn: Callable[[str, str], None]
+    desktop_keys: Callable[[DesktopKeys], None]
 
 
 @dataclass(frozen=True, slots=True)
@@ -533,6 +535,8 @@ class DesktopBar:
         arrangement = model.seen.arrangement
         with suppress(queue.Empty):
             arrangement = self.shell.applications.results.get_nowait()
+        if arrangement.desktop_keys != model.seen.arrangement.desktop_keys:
+            self.actions.desktop_keys(arrangement.desktop_keys)
         pager_bar = self.window.pager
         pager_bar.remember_icons(arrangement.shelf)
         if pager_bar.desktops(
@@ -540,7 +544,7 @@ class DesktopBar:
                 arrangement.placed,
                 arrangement.current,
                 self.pager,
-                self.letters,
+                arrangement.desktop_keys.letters(self.letters),
                 chord=model.chord_held,
             ),
             self.navigate,

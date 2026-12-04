@@ -7,6 +7,7 @@ from desktop_ui.bar_events import DictationShown, RecordingShown
 from desktop_ui.desktop_control import (
     Anchored,
     Controlled,
+    DesktopKeysChanged,
     DesktopState,
     DictationFailed,
     Effect,
@@ -20,12 +21,14 @@ from desktop_ui.desktop_control import (
     Menu,
     MenuChosen,
     MenuState,
+    Navigate,
     OverlayEnabled,
     OverlayToggled,
     PhysicalKey,
     Problem,
     Record,
     RecordingChanged,
+    RefreshKeymap,
     ShowActivity,
     ShowIdle,
     ShowMarker,
@@ -41,7 +44,9 @@ from desktop_ui.desktop_control import (
     recording_notice,
     transition,
 )
+from desktop_ui.desktop_keys import DesktopKeys
 from desktop_ui.dictation_marker import UNFOUND, FindAnchor
+from desktop_ui.navigation import JumpDesktop, Zoom
 from keyboard.physical import Scancode
 from protocol import LayoutState, Message, Tool
 from tests.layouts import APPS
@@ -73,6 +78,37 @@ def test_the_tray_shows_a_live_recording_before_the_voice_state() -> None:
         (RecordingChanged(RecordingState(phase="recording")),), listening
     )
     assert TrayShow(State.RECORDING) in recording
+
+
+def test_setup_changes_remap_desktop_keys_and_restore_defaults_without_affecting_other_tools() -> (
+    None
+):
+    keys = DesktopKeys((Tool.DESKTOP_3, Tool.DESKTOP_5))
+    state, effects = folded(
+        (
+            DesktopKeysChanged(keys),
+            Controlled(FeatureRequest(Tool.DESKTOP_3, down=True)),
+            Controlled(FeatureRequest(Tool.DESKTOP_5, down=True)),
+            Controlled(FeatureRequest(Tool.DESKTOP_1, down=True)),
+            Controlled(FeatureRequest(Tool.DESKTOP_5, down=False)),
+            Controlled(FeatureRequest(Tool.ZOOM, down=True)),
+        )
+    )
+    assert effects == (
+        RefreshKeymap(),
+        Navigate(JumpDesktop(0)),
+        Navigate(JumpDesktop(1)),
+        Navigate(Zoom()),
+    )
+    assert folded((DesktopKeysChanged(keys),), state)[1] == ()
+    _, restored = folded(
+        (
+            DesktopKeysChanged(DesktopKeys()),
+            Controlled(FeatureRequest(Tool.DESKTOP_1, down=True)),
+        ),
+        state,
+    )
+    assert restored == (RefreshKeymap(), Navigate(JumpDesktop(0)))
 
 
 def test_dictation_shows_on_the_bar_only_when_the_marker_has_nowhere_to_go() -> (

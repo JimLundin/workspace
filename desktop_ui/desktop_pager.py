@@ -1,22 +1,11 @@
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
-from typing import Final, assert_never
+from typing import assert_never
 
+from desktop_ui.desktop_keys import DesktopKeys
 from desktop_ui.shell_items import PinnedApp, WebApps
 from desktop_ui.window_layout import App, Program
-from protocol import Target, Tool
-
-JUMPS: Final = (
-    Tool.DESKTOP_1,
-    Tool.DESKTOP_2,
-    Tool.DESKTOP_3,
-    Tool.DESKTOP_4,
-    Tool.DESKTOP_5,
-)
-
-
-def _jump_letters(letters: Mapping[Target, str]) -> tuple[str | None, ...]:
-    return tuple(letters.get(tool) for tool in JUMPS)
+from protocol import Target
 
 
 @dataclass(frozen=True, slots=True)
@@ -94,7 +83,7 @@ def pager(
     symbols = frozendict((app, web.glyph) for app, web in spec.web_apps.items())
     if not chord:
         return PagerView(desktops, NO_HINTS, symbols)
-    jumping = _jump_letters(letters)
+    jumping = tuple(DesktopKeys().hints(letters))
     jumps = tuple(
         jumping[index] if index < len(jumping) else None
         for index in range(len(desktops))

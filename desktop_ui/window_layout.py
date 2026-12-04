@@ -4,6 +4,7 @@ from enum import Enum, auto
 from fractions import Fraction
 
 from contracts.members import every_member
+from desktop_ui.desktop_keys import DesktopKeys
 from desktop_ui.shell_items import PinnedApp, Shelf
 from winapi.screen import Monitor
 from winapi.shapes import Point, Rect, Size, Window
@@ -136,6 +137,7 @@ class Layout:
     """The place every application the layout doesn't name shares, in their stable order."""
     side_by_side: int | None = field(default=None, kw_only=True)
     """The most windows a place shows at once; more stack in layers on top, each layer sharing the place again. None shows them all."""
+    desktop_keys: DesktopKeys = field(default_factory=DesktopKeys, kw_only=True)
 
     def __post_init__(self) -> None:
         if self.side_by_side is not None and self.side_by_side < 1:

@@ -24,6 +24,12 @@ its windows fill them in order and any beyond the last share that place.
 goes to its place for others, where the windows of all such apps share the
 region in their stable order, so an undeclared app never adds a desktop.
 
+Work's two desktop shortcuts sit under the index and middle fingers:
+**Apps L/U** on the Charybdis, **9/0** on the laptop's Apps layer. Home and
+laptop-only retain their original desktop keys. The setup's `desktop_keys`
+chooses which keyboard requests reach its desktops, and the key map and pager
+hints follow that same choice when monitors change.
+
 ## Layers
 
 A setup's layout can cap how many windows a place shows side by side

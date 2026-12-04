@@ -157,6 +157,13 @@ def keyboard_height(keys: KeysSpec) -> float:
     return len(keys.rows) * (keys.height + keys.gap)
 
 
+@dataclass(frozen=True, slots=True)
+class KeymapDrawing:
+    keyboard: KeyboardView
+    layer: Layer = Layer.BASE
+    scale: float = 1.0
+
+
 class KeymapCanvas(QtWidgets.QWidget):
     def __init__(
         self, theme: Tokens, keys: KeysSpec, view: KeyboardView
@@ -164,20 +171,26 @@ class KeymapCanvas(QtWidgets.QWidget):
         super().__init__()
         self.theme: Tokens = theme
         self.keys = keys
-        self.view = view
+        self._drawing = Cell(KeymapDrawing(view))
         self.caps: dict[str, Cap] = {}
         self.boxes: dict[str, QtCore.QRectF] = {}
         self.highlighted: frozenset[str] = frozenset()
-        self.scale = 1.0
         self.setAccessibleName("Physical keyboard and current layer")
 
     def draw(self, layer: Layer, scale: float = 1.0) -> None:
-        self.scale = scale
+        self._draw(replace(self._drawing.get(), layer=layer, scale=scale))
+
+    def use_keyboard(self, view: KeyboardView) -> None:
+        self._draw(replace(self._drawing.get(), keyboard=view))
+
+    def _draw(self, drawing: KeymapDrawing) -> None:
+        self._drawing.set(drawing)
+        scale = drawing.scale
         self.caps.clear()
         self.boxes.clear()
         keys = self.keys
         for row_number, (caps, start) in enumerate(
-            zip(self.view.keymap(layer), keys.rows, strict=True)
+            zip(drawing.keyboard.keymap(drawing.layer), keys.rows, strict=True)
         ):
             x, y = (
                 start * keys.unit * scale,
@@ -217,6 +230,7 @@ class KeymapCanvas(QtWidgets.QWidget):
     def paintEvent(self, event: QtGui.QPaintEvent) -> None:
         painter = QtGui.QPainter(self)
         painter.setRenderHint(QtGui.QPainter.RenderHint.Antialiasing)
+        scale = self._drawing.get().scale
         for name, cap in self.caps.items():
             bounds = self.boxes[name]
             lit = self.colors(name)
@@ -231,13 +245,13 @@ class KeymapCanvas(QtWidgets.QWidget):
                 )
             )
             painter.setBrush(QtGui.QColor(fill))
-            corner = max(keys.corner_least, keys.corner * self.scale)
+            corner = max(keys.corner_least, keys.corner * scale)
             painter.drawRoundedRect(
                 bounds.adjusted(0.5, 0.5, -0.5, -0.5), corner, corner
             )
             small = inter(
                 Font(
-                    max(keys.name_least, round(keys.name.pixels * self.scale)),
+                    max(keys.name_least, round(keys.name.pixels * scale)),
                     keys.name.weight,
                 )
             )
@@ -247,7 +261,7 @@ class KeymapCanvas(QtWidgets.QWidget):
             )
             inset = keys.name_inset
             named = bounds.adjusted(
-                (inset + 2) * self.scale, inset * self.scale, -inset, -inset
+                (inset + 2) * scale, inset * scale, -inset, -inset
             )
             painter.drawText(
                 named,
@@ -259,8 +273,8 @@ class KeymapCanvas(QtWidgets.QWidget):
                 if len(cap.label) <= keys.legend_short
                 else keys.legend_long
             )
-            size = round(legend.pixels * self.scale)
-            room = bounds.width() - keys.legend_fit * self.scale
+            size = round(legend.pixels * scale)
+            room = bounds.width() - keys.legend_fit * scale
             while (
                 size > keys.legend_least
                 and QtGui.QFontMetricsF(
@@ -276,7 +290,7 @@ class KeymapCanvas(QtWidgets.QWidget):
             painter.drawText(bounds, Qt.AlignmentFlag.AlignCenter, cap.label)
             painter.setFont(small)
             painter.drawText(
-                bounds.adjusted(0, 0, 0, -keys.hold_bottom * self.scale),
+                bounds.adjusted(0, 0, 0, -keys.hold_bottom * scale),
                 Qt.AlignmentFlag.AlignHCenter | Qt.AlignmentFlag.AlignBottom,
                 cap.hold,
             )
@@ -469,6 +483,9 @@ class KeymapOverlay:
         self._move(placed)
         self._desktop.present(self._window)
         self._desktop.present(self._handle)
+
+    def use_keyboard(self, view: KeyboardView) -> None:
+        self._canvas.use_keyboard(view)
 
     def set_pressed(
         self, pressed: frozenset[Scancode], *, reset: bool = False

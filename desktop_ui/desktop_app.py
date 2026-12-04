@@ -23,6 +23,7 @@ from desktop_ui.desktop_control import (
     Anchored,
     Chord,
     Controlled,
+    DesktopKeysChanged,
     DesktopState,
     Effect,
     Event,
@@ -48,6 +49,7 @@ from desktop_ui.desktop_control import (
     Problem,
     Quit,
     Record,
+    RefreshKeymap,
     RestoreTray,
     ShowActivity,
     ShowIdle,
@@ -71,6 +73,7 @@ from desktop_ui.desktop_control import (
 )
 from desktop_ui.desktop_settings import DesktopSettings, Launcher
 from desktop_ui.dictation_marker import UNFOUND, FindAnchor, marked, tracking
+from desktop_ui.keymap import KeyboardView
 from desktop_ui.navigation import ShowWindow
 from desktop_ui.overlay import OverlayState, load_enabled, save_enabled
 from desktop_ui.qt_runtime import prepare
@@ -268,6 +271,7 @@ class DesktopApp:
                     warn=lambda title, text: report(
                         Notified(title, text, warning=True)
                     ),
+                    desktop_keys=lambda keys: report(DesktopKeysChanged(keys)),
                 ),
                 self.settings,
                 self.log,
@@ -337,6 +341,8 @@ class DesktopApp:
                 self._show_switcher(choices)
             case ShowKeymap():
                 self.show_keymap()
+            case RefreshKeymap():
+                self._refresh_keymap()
             case ShowOverlay(overlay):
                 self._show_overlay(overlay)
             case OverlayEnabled(enabled):
@@ -457,9 +463,7 @@ class DesktopApp:
         keymap = self.views.get().keymap
         if keymap is None or not shiboken6.isValid(keymap.window):
             opened = KeymapWindow.open(
-                self.settings.keymap,
-                self.settings.design,
-                self.settings.keyboard,
+                self.settings.keymap, self.settings.design, self._keyboard()
             )
             self.views.update(lambda views: replace(views, keymap=opened))
         else:
@@ -474,7 +478,7 @@ class DesktopApp:
                 self.settings.keymap,
                 self.settings.places.directory / "overlay-position.json",
                 self.settings.design,
-                self.settings.keyboard,
+                self._keyboard(),
             )
             opened = shown
             self.views.update(lambda views: replace(views, overlay=opened))
@@ -485,6 +489,18 @@ class DesktopApp:
             visible=overlay.visible,
             pressed=overlay.pressed,
         )
+
+    def _keyboard(self) -> KeyboardView:
+        return self.settings.keyboard.for_desktops(
+            self.state.get().desktop_keys
+        )
+
+    def _refresh_keymap(self) -> None:
+        views, keyboard = self.views.get(), self._keyboard()
+        if (keymap := views.keymap) and shiboken6.isValid(keymap.window):
+            keymap.canvas.use_keyboard(keyboard)
+        if overlay := views.overlay:
+            overlay.use_keyboard(keyboard)
 
     def _indicator(self) -> Indicator:
         if not (indicator := self.views.get().indicator):

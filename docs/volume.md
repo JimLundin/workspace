@@ -6,19 +6,19 @@ lines are code lines. Product code averages 4.2 nodes a line.
 
 | | nodes | lines |
 |---|---:|---:|
-| **product** | 102,482 | 24,427 |
-| **support** | 65,335 | 14,303 |
+| **product** | 103,007 | 24,538 |
+| **support** | 65,586 | 14,355 |
 
 | area | nodes | lines |
 |---|---:|---:|
-| desktop_ui | 57,698 | 13,066 |
-| tests | 48,390 | 10,216 |
+| desktop_ui | 58,211 | 13,174 |
+| tests | 48,641 | 10,268 |
 | winapi | 21,729 | 5,650 |
 | scripts | 12,816 | 2,986 |
 | keyboard | 8,731 | 1,878 |
 | assistant | 6,743 | 1,611 |
 | typings | 4,129 | 1,101 |
-| desktop | 2,544 | 1,119 |
+| desktop | 2,556 | 1,122 |
 | (top level) | 1,525 | 331 |
 | contracts | 1,521 | 363 |
 | settings | 1,014 | 167 |
@@ -36,12 +36,12 @@ The 25 largest files:
 | `tests/test_meetings.py` | 3,106 | 680 |
 | `desktop_ui/island_layout.py` | 2,852 | 639 |
 | `desktop_ui/bar_events.py` | 2,759 | 669 |
+| `desktop_ui/keymap_views.py` | 2,748 | 585 |
 | `assistant/meetings.py` | 2,717 | 658 |
-| `desktop_ui/desktop_bar.py` | 2,676 | 681 |
-| `desktop_ui/keymap_views.py` | 2,672 | 573 |
-| `desktop_ui/application_observer.py` | 2,592 | 617 |
-| `desktop_ui/desktop_app.py` | 2,577 | 620 |
-| `desktop_ui/desktop_control.py` | 2,305 | 594 |
+| `desktop_ui/desktop_bar.py` | 2,706 | 685 |
+| `desktop_ui/desktop_app.py` | 2,656 | 634 |
+| `desktop_ui/application_observer.py` | 2,613 | 622 |
+| `desktop_ui/desktop_control.py` | 2,384 | 612 |
 | `desktop_ui/marker_window.py` | 2,248 | 456 |
 | `keyboard/engine.py` | 2,224 | 472 |
 | `tests/test_island_menu.py` | 2,187 | 560 |

@@ -4,6 +4,7 @@ from typing import Final
 
 from contracts.members import every_member
 from desktop_ui.application_observer import PlacementSpec
+from desktop_ui.desktop_keys import DesktopKeys
 from desktop_ui.shell_items import PinnedApp, WebApp
 from desktop_ui.window_layout import (
     Layout,
@@ -14,6 +15,7 @@ from desktop_ui.window_layout import (
     Setup,
     Setups,
 )
+from protocol import Tool
 from winapi.shapes import Size
 
 COMPANION: Final = Path(__file__).resolve().parents[2] / "companion"
@@ -110,6 +112,7 @@ SETUPS: Final = Setups(
                     }
                 ),
                 others=Position(1, Role.LAPTOP, FULL),
+                desktop_keys=DesktopKeys((Tool.DESKTOP_2, Tool.DESKTOP_3)),
             ),
         }
     ),

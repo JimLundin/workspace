@@ -12,6 +12,7 @@ from uuid import UUID
 
 import protocol
 from contracts.geometry import framed
+from desktop_ui.desktop_keys import DesktopKeys
 from desktop_ui.navigation import (
     Effect,
     Focus,
@@ -370,6 +371,7 @@ class Arrangement:
     paused: bool = field(default=False, kw_only=True)
     world: World | None = field(default=None, kw_only=True)
     """What navigation is decided against, so the bar's key hints name what each chord reaches."""
+    desktop_keys: DesktopKeys = field(default_factory=DesktopKeys, kw_only=True)
 
 
 EMPTY_ARRANGEMENT = Arrangement(EMPTY_SHELF, 0, 0)
@@ -594,6 +596,9 @@ class Worker:
             self.placed(watched, desktops),
             paused=watched.paused,
             world=watched.world,
+            desktop_keys=watched.where.layout.desktop_keys
+            if watched.where
+            else DesktopKeys(),
         )
         if snapshot != watched.previous:
             with suppress(queue.Empty):
