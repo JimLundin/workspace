@@ -181,7 +181,7 @@ class DesktopBar:
         bar = cls(
             actions,
             taskbar,
-            _start_shell(errors, taskbar, settings),
+            _start_shell(errors, taskbar, settings, log),
             None,
             errors,
             loop,
@@ -664,7 +664,10 @@ class DesktopBar:
 
 
 def _start_shell(
-    errors: queue.Queue[str], taskbar: TaskbarControl, settings: DesktopSettings
+    errors: queue.Queue[str],
+    taskbar: TaskbarControl,
+    settings: DesktopSettings,
+    log: Callable[[str], None],
 ) -> _Shell:
     status = StatusObserver.start()
     away = AwayScreens.start(
@@ -674,7 +677,7 @@ def _start_shell(
     )
     layout = settings.keyboard.layout
     apps_thumb = AppsThumb(
-        ViaKeymap(layout.firmware), layout.apps_thumb, errors.put
+        ViaKeymap(layout.firmware), layout.apps_thumb, errors.put, log
     )
     apps_thumb.check()
 

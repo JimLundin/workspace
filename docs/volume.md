@@ -6,13 +6,13 @@ lines are code lines. Product code averages 4.2 nodes a line.
 
 | | nodes | lines |
 |---|---:|---:|
-| **product** | 103,608 | 24,662 |
-| **support** | 65,906 | 14,408 |
+| **product** | 103,696 | 24,684 |
+| **support** | 65,959 | 14,422 |
 
 | area | nodes | lines |
 |---|---:|---:|
-| desktop_ui | 58,572 | 13,245 |
-| tests | 48,961 | 10,321 |
+| desktop_ui | 58,660 | 13,267 |
+| tests | 49,014 | 10,335 |
 | winapi | 21,923 | 5,688 |
 | scripts | 12,816 | 2,986 |
 | keyboard | 8,759 | 1,888 |
@@ -36,8 +36,8 @@ The 25 largest files:
 | `tests/test_meetings.py` | 3,106 | 680 |
 | `desktop_ui/island_layout.py` | 2,852 | 639 |
 | `desktop_ui/bar_events.py` | 2,759 | 669 |
+| `desktop_ui/desktop_bar.py` | 2,749 | 696 |
 | `desktop_ui/keymap_views.py` | 2,748 | 585 |
-| `desktop_ui/desktop_bar.py` | 2,740 | 693 |
 | `assistant/meetings.py` | 2,717 | 658 |
 | `desktop_ui/desktop_app.py` | 2,656 | 634 |
 | `desktop_ui/application_observer.py` | 2,613 | 622 |
