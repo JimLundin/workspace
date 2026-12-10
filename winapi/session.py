@@ -16,6 +16,8 @@ from winapi._core import fn, last_error, wtsapi32
 
 WM_WTSSESSION_CHANGE: Final = 0x02B1
 WM_DISPLAYCHANGE: Final = 0x007E
+WM_DEVICECHANGE: Final = 0x0219
+"""Broadcast to every top-level window when a device arrives or leaves."""
 
 
 _WTSRegisterSessionNotification = fn(

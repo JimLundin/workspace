@@ -27,6 +27,17 @@ class UsbIdentity:
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
+class FirmwareKey:
+    """A key in the firmware keyboard's VIA keymap."""
+
+    layer: int
+    row: int
+    column: int
+    keycode: int
+    """A QMK keycode, encoded as VIA protocol 12 reads and writes it."""
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
 class Layout:
     physical: Board[Laptop]
     """The laptop keys the layout is written on, cell by cell."""
@@ -44,4 +55,7 @@ class Layout:
     """The virtual key the firmware keyboard's Apps thumb sends."""
     firmware: UsbIdentity
     """The firmware keyboard, which suspends the layout while it is connected."""
+    apps_thumb: FirmwareKey
+    """The firmware keyboard's Apps thumb, which holds `apps_key`. Its keymap
+    lives on the keyboard, so the desktop writes it back if it is lost."""
     timings: Timings

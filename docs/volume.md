@@ -6,22 +6,22 @@ lines are code lines. Product code averages 4.2 nodes a line.
 
 | | nodes | lines |
 |---|---:|---:|
-| **product** | 103,007 | 24,538 |
-| **support** | 65,586 | 14,355 |
+| **product** | 103,608 | 24,662 |
+| **support** | 65,906 | 14,408 |
 
 | area | nodes | lines |
 |---|---:|---:|
-| desktop_ui | 58,211 | 13,174 |
-| tests | 48,641 | 10,268 |
-| winapi | 21,729 | 5,650 |
+| desktop_ui | 58,572 | 13,245 |
+| tests | 48,961 | 10,321 |
+| winapi | 21,923 | 5,688 |
 | scripts | 12,816 | 2,986 |
-| keyboard | 8,731 | 1,878 |
+| keyboard | 8,759 | 1,888 |
 | assistant | 6,743 | 1,611 |
 | typings | 4,129 | 1,101 |
 | desktop | 2,556 | 1,122 |
 | (top level) | 1,525 | 331 |
 | contracts | 1,521 | 363 |
-| settings | 1,014 | 167 |
+| settings | 1,032 | 172 |
 | gateway | 977 | 242 |
 
 The 25 largest files:
@@ -37,8 +37,8 @@ The 25 largest files:
 | `desktop_ui/island_layout.py` | 2,852 | 639 |
 | `desktop_ui/bar_events.py` | 2,759 | 669 |
 | `desktop_ui/keymap_views.py` | 2,748 | 585 |
+| `desktop_ui/desktop_bar.py` | 2,740 | 693 |
 | `assistant/meetings.py` | 2,717 | 658 |
-| `desktop_ui/desktop_bar.py` | 2,706 | 685 |
 | `desktop_ui/desktop_app.py` | 2,656 | 634 |
 | `desktop_ui/application_observer.py` | 2,613 | 622 |
 | `desktop_ui/desktop_control.py` | 2,384 | 612 |

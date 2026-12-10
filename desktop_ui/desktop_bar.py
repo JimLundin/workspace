@@ -67,6 +67,7 @@ lazy from desktop_ui.components.appearance import Look, look
 lazy from desktop_ui.components.meaning import Tint
 lazy from desktop_ui.desktop_pager import PagerSpec, pager
 lazy from desktop_ui.desktop_settings import DesktopSettings
+lazy from desktop_ui.firmware_keymap import AppsThumb, ViaKeymap
 lazy from desktop_ui.island_layout import (
     Content,
     Metrics,
@@ -671,11 +672,18 @@ def _start_shell(
         settings.placement.setups,
         settings.keyboard.layout.firmware,
     )
+    layout = settings.keyboard.layout
+    apps_thumb = AppsThumb(
+        ViaKeymap(layout.firmware), layout.apps_thumb, errors.put
+    )
+    apps_thumb.check()
 
     def message(
         _hwnd: int, message: int, wparam: int, _lparam: int
     ) -> int | None:
         away.message(message, wparam)
+        if message == session.WM_DEVICECHANGE:
+            apps_thumb.check()
         return None
 
     controls = shell.AppWindow.create("workspace shell controls", message)

@@ -3,7 +3,7 @@ from typing import Final
 from keyboard.actions import BLANK, Binding, Chord, Layer, TapHold
 from keyboard.board import Board, Row, Thumbs
 from keyboard.keys import Key, Mod
-from keyboard.layout import Layout, Timings, UsbIdentity
+from keyboard.layout import FirmwareKey, Layout, Timings, UsbIdentity
 from keyboard.physical import Laptop
 from protocol import Slot, Tool
 
@@ -25,9 +25,13 @@ ESCAPE: Final = Laptop.SECTION.scancode
 FIRMWARE_VENDOR: Final = 0xA8F8
 FIRMWARE_PRODUCT: Final = 0x1832
 APPS_KEY: Final = 0xA5
-"""Right Alt, which the Charybdis's Tab thumb holds (VIA mod-tap `MT(MOD_RALT, KC_TAB)`).
+"""Right Alt, which the Charybdis's Tab thumb holds (`APPS_THUMB`).
 Its keymap uses no other Right Alt, and with the Charybdis connected Windows runs
 English (US), where Right Alt is a plain Alt rather than AltGr."""
+APPS_THUMB: Final = FirmwareKey(layer=0, row=3, column=0, keycode=0x342B)
+"""The Charybdis's left inner thumb on its base layer, as `MT(MOD_RALT, KC_TAB)`:
+a tap types Tab and a hold sends Right Alt. The desktop writes it back whenever
+the keyboard holds anything else there, as after a firmware reset."""
 
 
 UNDO, REDO, COPY, PASTE, CUT = (
@@ -137,6 +141,7 @@ LAYOUT: Final = Layout(
     escape=ESCAPE,
     apps_key=APPS_KEY,
     firmware=UsbIdentity(FIRMWARE_VENDOR, FIRMWARE_PRODUCT),
+    apps_thumb=APPS_THUMB,
     timings=Timings(
         tapping_term=TAPPING_TERM_MS,
         streak=STREAK_MS,

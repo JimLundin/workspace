@@ -47,9 +47,29 @@ _USAGE: Final = (0xFF60, 0x61)
 """QMK's raw HID usage page and usage."""
 _DEADLINE_MS: Final = 250
 
+_GET_PROTOCOL, _GET_KEYCODE, _SET_KEYCODE = 0x01, 0x04, 0x05
 _GET_VALUE, _SET_VALUE, _UNHANDLED = 0x08, 0x07, 0xFF
 _RGB_MATRIX, _EFFECT = 3, 2
 """VIA's id_qmk_rgb_matrix_channel and its effect value: 0 turns the matrix off without saving."""
+
+
+@dataclass(frozen=True, slots=True)
+class _Answer:
+    echoed: int
+    """The request's leading bytes the reply repeats."""
+    size: int
+    """The big-endian value's bytes after them."""
+
+
+_ANSWERS: Final = frozendict(
+    {
+        _GET_PROTOCOL: _Answer(echoed=1, size=2),
+        _GET_KEYCODE: _Answer(echoed=4, size=2),
+        _SET_KEYCODE: _Answer(echoed=4, size=2),
+        _GET_VALUE: _Answer(echoed=3, size=1),
+        _SET_VALUE: _Answer(echoed=3, size=1),
+    }
+)
 
 _WriteFile = fn(
     kernel32,
@@ -88,9 +108,37 @@ def effect_message(*, read: bool, effect: int = 0) -> bytes:
 
 
 def effect_reply(sent: bytes, reply: bytes) -> Effect | Absent:
-    if len(reply) < 4 or reply[0] == _UNHANDLED or reply[:3] != sent[:3]:
-        return Absent()
-    return Effect(reply[3])
+    value = answer(sent, reply)
+    return Absent() if value is None else Effect(value)
+
+
+def protocol_message() -> bytes:
+    return bytes((_GET_PROTOCOL,)).ljust(_REPORT, b"\0")
+
+
+def keycode_message(
+    layer: int, row: int, column: int, keycode: int | None = None
+) -> bytes:
+    """Reads the keycode at a place in the keymap, or writes `keycode` there."""
+    place = bytes((layer, row, column))
+    if keycode is None:
+        return (bytes((_GET_KEYCODE,)) + place).ljust(_REPORT, b"\0")
+    return (bytes((_SET_KEYCODE,)) + place + keycode.to_bytes(2)).ljust(
+        _REPORT, b"\0"
+    )
+
+
+def answer(sent: bytes, reply: bytes) -> int | None:
+    """The value in `reply`, if it answers `sent`."""
+    shape = _ANSWERS[sent[0]]
+    end = shape.echoed + shape.size
+    if (
+        len(reply) < end
+        or reply[:1] == bytes((_UNHANDLED,))
+        or reply[: shape.echoed] != sent[: shape.echoed]
+    ):
+        return None
+    return int.from_bytes(reply[shape.echoed : end])
 
 
 def _paths(vendor: int, product: int) -> tuple[str, ...]:

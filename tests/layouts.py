@@ -3,7 +3,7 @@ from typing import Final
 from keyboard.actions import BLANK, Binding, Chord, Layer, TapHold
 from keyboard.board import Board, Row, Thumbs
 from keyboard.keys import Key, Mod
-from keyboard.layout import Layout, Timings, UsbIdentity
+from keyboard.layout import FirmwareKey, Layout, Timings, UsbIdentity
 from keyboard.physical import Laptop
 from protocol import App, Installed, PinnedWeb, Slot, Tool
 
@@ -148,6 +148,7 @@ LAYOUT: Final = Layout(
     escape=ESCAPE,
     apps_key=APPS_KEY,
     firmware=UsbIdentity(FIRMWARE_VENDOR, FIRMWARE_PRODUCT),
+    apps_thumb=FirmwareKey(layer=0, row=3, column=0, keycode=0x342B),
     timings=Timings(
         tapping_term=TAPPING_TERM_MS,
         streak=STREAK_MS,

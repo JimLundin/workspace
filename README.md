@@ -77,9 +77,11 @@ With the work monitors connected, **9 0** switch to its two desktops; **8 + ´**
 have no desktop action. Home and laptop-only keep **8 9 0 + ´**.
 
 While the Charybdis Nano keyboard (USB `A8F8:1832`) is connected, the layout
-pauses and keeps English (US). Its Tab thumb is the Charybdis's Apps key: set
-it in VIA to `MT(MOD_RALT, KC_TAB)`, so a tap types Tab and a hold sends Right
-Alt. While it is held, the next key is read by the letter it sends, as on the
+pauses and keeps English (US). Its Tab thumb is the Charybdis's Apps key,
+`MT(MOD_RALT, KC_TAB)`: a tap types Tab and a hold sends Right Alt. The keymap
+lives on the keyboard, so the desktop checks that key when it starts and whenever
+a device is plugged in, and writes it back over VIA's raw HID channel if it was
+lost, as after a firmware reset. Nothing needs setting in VIA. While it is held, the next key is read by the letter it sends, as on the
 laptop's Apps layer at that place (listed below), and swallowed. Right Alt never
 reaches an application. A hold-to-talk key lasts while it is held.
 
