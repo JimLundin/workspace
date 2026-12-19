@@ -76,7 +76,7 @@ NATIVE_KEYS: Final = frozenset((
 media keys, arrows, and the physical Shift, Ctrl and Windows keys."""
 
 
-_Q, _W, _F, _P, _B, _R, _T = (Slot(index) for index in range(7))
+_W, _F, _P, _B, _R, _T = (Slot(index) for index in range(6))
 
 
 LAYERS: Final[frozendict[Layer, Board[Binding]]] = frozendict({
@@ -121,7 +121,7 @@ LAYERS: Final[frozendict[Layer, Board[Binding]]] = frozendict({
                       (BLANK,                         BLANK,                  BLANK)),
     ),
     Layer.APPS: Board(
-        top=      Row((_Q,              _W,                    _F,                    _P,                    _B),
+        top=      Row((BLANK,           _W,                    _F,                    _P,                    _B),
                       (Tool.DESKTOP_1,  Tool.DESKTOP_2,        Tool.DESKTOP_3,        Tool.DESKTOP_4,        Tool.DESKTOP_5)),
         home=     Row((BLANK,           _R,                    BLANK,                 _T,                    BLANK),
                       (Tool.ZOOM,       Tool.FOCUS_LEFT,       Tool.FOCUS_DOWN,       Tool.FOCUS_UP,         Tool.FOCUS_RIGHT)),

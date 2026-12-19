@@ -62,7 +62,7 @@ COMPANION_TABS: Final = frozenset({"MSEdge.EdgeProfile.Default"})
 """Companion's own tabs, in the tabbed window of its profile, which it keeps minimized and out of the owner's way."""
 
 
-TERMINAL, EDGE = (Program("windowsterminal.exe"), Program("msedge.exe"))
+EDGE: Final = Program("msedge.exe")
 """Ordinary Edge is every Edge window that isn't a pinned web app's."""
 
 
@@ -90,13 +90,12 @@ SETUPS: Final = Setups(
                     {
                         CLAUDE: (Position(0, Role.LAPTOP, FULL),),
                         PinnedApp.T3_CODE: (Position(1, Role.LAPTOP, FULL),),
-                        TERMINAL: (Position(2, Role.LAPTOP, FULL),),
-                        EDGE: (Position(3, Role.LAPTOP, FULL),),
-                        PinnedApp.TEAMS: (Position(4, Role.LAPTOP, FULL),),
-                        PinnedApp.OUTLOOK: (Position(5, Role.LAPTOP, FULL),),
+                        EDGE: (Position(2, Role.LAPTOP, FULL),),
+                        PinnedApp.TEAMS: (Position(3, Role.LAPTOP, FULL),),
+                        PinnedApp.OUTLOOK: (Position(4, Role.LAPTOP, FULL),),
                     }
                 ),
-                others=Position(6, Role.LAPTOP, FULL),
+                others=Position(5, Role.LAPTOP, FULL),
                 side_by_side=2,
             ),
             Setup.HOME: Layout(

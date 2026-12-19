@@ -6,7 +6,7 @@ lines are code lines. Product code averages 4.2 nodes a line.
 
 | | nodes | lines |
 |---|---:|---:|
-| **product** | 103,733 | 24,688 |
+| **product** | 103,712 | 24,686 |
 | **support** | 66,106 | 14,453 |
 
 | area | nodes | lines |
@@ -18,10 +18,10 @@ lines are code lines. Product code averages 4.2 nodes a line.
 | keyboard | 8,759 | 1,888 |
 | assistant | 6,743 | 1,611 |
 | typings | 4,129 | 1,101 |
-| desktop | 2,590 | 1,128 |
+| desktop | 2,577 | 1,127 |
 | (top level) | 1,526 | 331 |
 | contracts | 1,521 | 363 |
-| settings | 1,039 | 173 |
+| settings | 1,031 | 172 |
 | gateway | 977 | 242 |
 
 The 25 largest files:

@@ -62,7 +62,7 @@ cycled.
 
 | Hold **V** and press | Does |
 |---|---|
-| **2 3 4 5 6**, **W R** | Terminal, Edge, Outlook, Teams, Files, Notepad, T3 Code |
+| **3 4 5 6**, **W R** | Edge, Outlook, Teams, Files, Notepad, T3 Code |
 | **8 9 0 + ´** | Desktops 1 to 5 |
 | **I** | Zoom |
 | **O P Å ¨** | Focus ← ↓ ↑ → (↑ and ↓ step through layers where no window lies that way) |
@@ -76,7 +76,6 @@ cycled.
 With the work monitors connected, **9 0** switch to its two desktops.
 Home and laptop-only keep **8 9 0 + ´**. On the laptop alone, **V + 9**
 switches to desktop 2 and **V + R** opens or focuses T3 Code there.
-**V + 4** reaches Outlook on desktop 6.
 
 While the Charybdis Nano keyboard (USB `A8F8:1832`) is connected, the layout
 pauses and keeps English (US). Its Tab thumb is the Charybdis's Apps key,
@@ -92,7 +91,6 @@ App keys focus the app, cycle its windows, or start it.
 
 | Apps + | does |
 |---|---|
-| Apps **Q** | Terminal |
 | Apps **W** | Edge |
 | Apps **F** | Outlook |
 | Apps **P** | Teams |

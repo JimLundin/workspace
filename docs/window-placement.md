@@ -14,11 +14,11 @@ by physical size. Any other set of monitors counts as the laptop alone.
 Desktops count from the first in Task View. An app can have several places;
 its windows fill them in order and any beyond the last share that place.
 
-| Setup | Screens besides the laptop | Desktop 1 | Desktop 2 | Desktop 3 | Desktop 4 | Desktop 5 | Desktop 6 | Desktop 7 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Laptop only (two side by side, then layers) | None | Claude | T3 Code | Terminal | Edge | Teams | Outlook | Others |
-| Home | 3840×2160 (MAIN) | Laptop: Claude. MAIN: Edge | MAIN: T3 Code. Laptop: Teams | MAIN: Terminal and others. Laptop: Outlook | | | | |
-| Work | 2560×1440 (ABOVE), 1440×2560 (SIDE) | ABOVE: Edge. Laptop: Claude. SIDE: T3 Code | ABOVE: Outlook. Laptop: Teams. SIDE: Terminal and others | | | | | |
+| Setup | Screens besides the laptop | Desktop 1 | Desktop 2 | Desktop 3 | Desktop 4 | Desktop 5 | Desktop 6 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Laptop only (two side by side, then layers) | None | Claude | T3 Code | Edge | Teams | Outlook | Others |
+| Home | 3840×2160 (MAIN) | Laptop: Claude. MAIN: Edge | MAIN: T3 Code. Laptop: Teams | MAIN: others. Laptop: Outlook | | | |
+| Work | 2560×1440 (ABOVE), 1440×2560 (SIDE) | ABOVE: Edge. Laptop: Claude. SIDE: T3 Code | ABOVE: Outlook. Laptop: Teams. SIDE: others | | | | |
 
 `desktop/placement.py` declares these places. Every app a layout doesn't name
 goes to its place for others, where the windows of all such apps share the
@@ -40,8 +40,8 @@ hints follow that same choice when monitors change.
 A setup's layout can cap how many windows a place shows side by side
 (`side_by_side` in `desktop/placement.py`): two on the laptop alone, no cap at
 home or work. A place holding more windows stacks them in layers on the same
-desktop, each layer sharing the whole place again: with four terminals on the
-laptop, terminals 1 and 2 split the screen, and 3 and 4 lie on top of them at
+desktop, each layer sharing the whole place again. With four Edge windows on the
+laptop, windows 1 and 2 split the screen, and 3 and 4 lie on top of them at
 the same halves. A last layer with a single window fills the place.
 
 A layer always comes up whole: whenever Workspace focuses a window, by chord,
