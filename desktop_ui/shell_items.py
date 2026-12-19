@@ -10,14 +10,15 @@ from winapi.shapes import Rect, Window
 class PinnedApp(Enum):
     OUTLOOK = "outlook"
     TEAMS = "teams"
+    T3_CODE = "t3-code"
 
 
 @dataclass(frozen=True, slots=True)
 class WebApp:
     label: str
-    url: str
+    command: tuple[str, ...]
     app_id: str
-    """Edge's AppUserModelID for its `--app` window on the profile the apps open in; another profile's differs."""
+    """The window's AppUserModelID, specific to the installed PWA or Edge app window and profile."""
     glyph: str
 
 

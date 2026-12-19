@@ -24,6 +24,10 @@ _MEMORY = (
 
 _EARLIER = '<path d="M10.35 3.15l.7.7L6.9 8l4.15 4.15-.7.7L5.5 8z"/>'
 _LATER = '<path d="M5.65 3.15l-.7.7L9.1 8l-4.15 4.15.7.7L10.5 8z"/>'
+_CODE = (
+    '<path d="M4.5 3.5 5.7 4.7 2.4 8l3.3 3.3-1.2 1.2L0 8z'
+    'M11.5 3.5l-1.2 1.2L13.6 8l-3.3 3.3 1.2 1.2L16 8zM9 2h1.7L7 14H5.3z"/>'
+)
 
 _QUESTION = '<path d="M11 10a2 2 0 0 1 4 0c0 1-1.5 1.2-1.5 2h-1c0-1.4 1.5-1.5 1.5-2a1 1 0 0 0-2 0z"/><circle cx="13" cy="14" r=".6"/>'
 _ABSENT = '<path d="M11 11h4v1h-4z"/>'
@@ -43,6 +47,7 @@ OWN: Final = frozendict(
         "memory": _MEMORY,
         "earlier": _EARLIER,
         "later": _LATER,
+        "code.fill": _CODE,
     }
 )
 """Symbols drawn here rather than taken from Fluent."""

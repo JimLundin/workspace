@@ -17,7 +17,7 @@ from desktop_ui.navigation import (
     effect,
     zoom_after,
 )
-from desktop_ui.shell_items import PinnedApp
+from desktop_ui.shell_items import EMPTY_SHELF, PinnedApp, WebApp, shelf
 from desktop_ui.window_layout import (
     Group,
     Layout,
@@ -26,6 +26,7 @@ from desktop_ui.window_layout import (
     Screens,
     Setup,
     Setups,
+    groups,
     place,
     screens,
 )
@@ -46,6 +47,7 @@ from tests.test_window_layout import (
     TERMINAL,
 )
 from winapi.screen import Monitor
+from winapi.shapes import Window
 
 SETUPS = Setups(
     externals=test_window_layout.SETUPS.externals,
@@ -185,6 +187,31 @@ def test_zoom_exempts_the_window_in_front_until_pressed_again_or_focus_leaves() 
     assert effect(Zoom(), replace(home, foreground=99)) is None
     assert zoom_after(3, 3) == 3
     assert zoom_after(3, 4) is None
+
+
+def test_browser_key_skips_the_installed_pwa_even_with_identical_titles() -> (
+    None
+):
+    edge = Installed("msedge.exe", "msedge.exe")
+    browser = App("browser", edge)
+    code = App("editor", PinnedWeb("t3-code"))
+    web = WebApp("Editor", ("launch", "editor"), "local_editor!App", "code")
+    pwa = Window(1, "Editor", "msedge.exe", minimized=False)
+    tab = replace(pwa, handle=2)
+    observed = shelf(
+        (pwa, tab),
+        {pwa.handle: web.app_id, tab.handle: None},
+        EMPTY_SHELF,
+        {},
+        frozendict({PinnedApp.T3_CODE: web}),
+    )
+    both = world(groups(observed, frozenset({1, 2})))
+    assert effect(AppKey(browser), both) == Focus(tab.handle)
+    assert effect(AppKey(code), replace(both, foreground=2)) == Focus(
+        pwa.handle
+    )
+    only_pwa = world(groups(observed, frozenset({1})))
+    assert effect(AppKey(browser), only_pwa) == Launch(edge)
 
 
 def test_app_keys_cycle_the_apps_windows_or_launch_it() -> None:

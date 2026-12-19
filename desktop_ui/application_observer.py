@@ -71,8 +71,6 @@ RECENT = 32
 class PlacementSpec:
     setups: Setups
     web_apps: WebApps
-    open_web_app: tuple[str, ...]
-    """The command that opens the URL appended to it as an app window of the Edge the web apps share."""
     kept_away: frozenset[str]
     """AppUserModelIDs of Edge windows another program keeps for itself, which Workspace leaves alone: never shown, placed or restored."""
 
@@ -674,17 +672,10 @@ class Worker:
         pending = launch(watched.launches, app, time.monotonic(), LAUNCH_GRACE)
         if pending is None:
             return watched
+        web = self.observer.spec.web_apps[app]
         try:
-            subprocess.Popen(
-                (
-                    *self.observer.spec.open_web_app,
-                    self.observer.spec.web_apps[app].url,
-                ),
-                creationflags=DETACHED,
-            )
+            subprocess.Popen(web.command, creationflags=DETACHED)
         except OSError as error:
-            self.observer.problem(
-                f"Could not open {self.observer.spec.web_apps[app].label}: {error}"
-            )
+            self.observer.problem(f"Could not open {web.label}: {error}")
             return watched
         return replace(watched, launches=pending)

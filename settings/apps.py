@@ -9,4 +9,5 @@ APPS: Final[tuple[App, ...]] = (
     App("teams", PinnedWeb("teams")),
     App("files", Installed("explorer.exe", "explorer.exe")),
     App("notepad", Installed("notepad.exe", "notepad.exe")),
+    App("T3 Code", PinnedWeb("t3-code")),
 )

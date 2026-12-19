@@ -6,22 +6,22 @@ lines are code lines. Product code averages 4.2 nodes a line.
 
 | | nodes | lines |
 |---|---:|---:|
-| **product** | 103,696 | 24,684 |
-| **support** | 65,959 | 14,422 |
+| **product** | 103,733 | 24,688 |
+| **support** | 66,106 | 14,453 |
 
 | area | nodes | lines |
 |---|---:|---:|
-| desktop_ui | 58,660 | 13,267 |
-| tests | 49,014 | 10,335 |
+| desktop_ui | 58,655 | 13,264 |
+| tests | 49,161 | 10,366 |
 | winapi | 21,923 | 5,688 |
 | scripts | 12,816 | 2,986 |
 | keyboard | 8,759 | 1,888 |
 | assistant | 6,743 | 1,611 |
 | typings | 4,129 | 1,101 |
-| desktop | 2,556 | 1,122 |
-| (top level) | 1,525 | 331 |
+| desktop | 2,590 | 1,128 |
+| (top level) | 1,526 | 331 |
 | contracts | 1,521 | 363 |
-| settings | 1,032 | 172 |
+| settings | 1,039 | 173 |
 | gateway | 977 | 242 |
 
 The 25 largest files:
@@ -40,7 +40,7 @@ The 25 largest files:
 | `desktop_ui/keymap_views.py` | 2,748 | 585 |
 | `assistant/meetings.py` | 2,717 | 658 |
 | `desktop_ui/desktop_app.py` | 2,656 | 634 |
-| `desktop_ui/application_observer.py` | 2,613 | 622 |
+| `desktop_ui/application_observer.py` | 2,596 | 613 |
 | `desktop_ui/desktop_control.py` | 2,384 | 612 |
 | `desktop_ui/marker_window.py` | 2,248 | 456 |
 | `keyboard/engine.py` | 2,224 | 472 |

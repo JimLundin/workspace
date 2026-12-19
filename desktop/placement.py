@@ -22,12 +22,15 @@ COMPANION: Final = Path(__file__).resolve().parents[2] / "companion"
 """Companion's checkout, beside Workspace's."""
 
 
-OPEN_WEB_APP: Final = (
+COMPANION_EDGE: Final = (
     "node",
     str(COMPANION / "src" / "process" / "main.ts"),
     "edge",
 )
-"""Companion opens the pinned web apps in the Edge it drives, on its own profile, starting it first when it isn't running."""
+"""Companion opens Outlook and Teams in its own Edge profile, starting it if needed."""
+
+T3_CODE_ID: Final = "127.0.0.1-1E64F4C3_yp5kq77sb9n20!App"
+"""The installed T3 Code PWA uses the same ID in Windows AppsFolder and on its windows."""
 
 
 WEB_APPS: Final = every_member(
@@ -35,15 +38,21 @@ WEB_APPS: Final = every_member(
     {
         PinnedApp.OUTLOOK: WebApp(
             "Outlook",
-            "https://outlook.cloud.microsoft/mail/",
+            (*COMPANION_EDGE, "https://outlook.cloud.microsoft/mail/"),
             "MSEdge.outlook.cloft_/mail/.EdgeProfile.Default",
             "mail",
         ),
         PinnedApp.TEAMS: WebApp(
             "Teams",
-            "https://teams.cloud.microsoft/",
+            (*COMPANION_EDGE, "https://teams.cloud.microsoft/"),
             "MSEdge.teams.clouicrosoft_/.EdgeProfile.Default",
             "chat",
+        ),
+        PinnedApp.T3_CODE: WebApp(
+            "T3 Code",
+            ("explorer.exe", rf"shell:AppsFolder\{T3_CODE_ID}"),
+            T3_CODE_ID,
+            "code",
         ),
     },
 )
@@ -80,13 +89,14 @@ SETUPS: Final = Setups(
                 frozendict(
                     {
                         CLAUDE: (Position(0, Role.LAPTOP, FULL),),
-                        TERMINAL: (Position(1, Role.LAPTOP, FULL),),
-                        EDGE: (Position(2, Role.LAPTOP, FULL),),
-                        PinnedApp.TEAMS: (Position(3, Role.LAPTOP, FULL),),
-                        PinnedApp.OUTLOOK: (Position(4, Role.LAPTOP, FULL),),
+                        PinnedApp.T3_CODE: (Position(1, Role.LAPTOP, FULL),),
+                        TERMINAL: (Position(2, Role.LAPTOP, FULL),),
+                        EDGE: (Position(3, Role.LAPTOP, FULL),),
+                        PinnedApp.TEAMS: (Position(4, Role.LAPTOP, FULL),),
+                        PinnedApp.OUTLOOK: (Position(5, Role.LAPTOP, FULL),),
                     }
                 ),
-                others=Position(5, Role.LAPTOP, FULL),
+                others=Position(6, Role.LAPTOP, FULL),
                 side_by_side=2,
             ),
             Setup.HOME: Layout(
@@ -94,7 +104,7 @@ SETUPS: Final = Setups(
                     {
                         CLAUDE: (Position(0, Role.LAPTOP, FULL),),
                         EDGE: (Position(0, Role.MAIN, FULL),),
-                        TERMINAL: (Position(1, Role.MAIN, FULL),),
+                        PinnedApp.T3_CODE: (Position(1, Role.MAIN, FULL),),
                         PinnedApp.TEAMS: (Position(1, Role.LAPTOP, FULL),),
                         PinnedApp.OUTLOOK: (Position(2, Role.LAPTOP, FULL),),
                     }
@@ -106,7 +116,7 @@ SETUPS: Final = Setups(
                     {
                         EDGE: (Position(0, Role.ABOVE, FULL),),
                         CLAUDE: (Position(0, Role.LAPTOP, FULL),),
-                        TERMINAL: (Position(0, Role.SIDE, FULL),),
+                        PinnedApp.T3_CODE: (Position(0, Role.SIDE, FULL),),
                         PinnedApp.OUTLOOK: (Position(1, Role.ABOVE, FULL),),
                         PinnedApp.TEAMS: (Position(1, Role.LAPTOP, FULL),),
                     }
@@ -122,9 +132,6 @@ SETUPS: Final = Setups(
 
 
 PLACEMENT: Final = PlacementSpec(
-    setups=SETUPS,
-    web_apps=WEB_APPS,
-    open_web_app=OPEN_WEB_APP,
-    kept_away=COMPANION_TABS,
+    setups=SETUPS, web_apps=WEB_APPS, kept_away=COMPANION_TABS
 )
 """Placement as the desktop is handed it."""

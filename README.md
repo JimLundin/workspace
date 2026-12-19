@@ -62,7 +62,7 @@ cycled.
 
 | Hold **V** and press | Does |
 |---|---|
-| **2 3 4 5 6**, **W** | The apps in `APPS`, in order |
+| **2 3 4 5 6**, **W R** | Terminal, Edge, Outlook, Teams, Files, Notepad, T3 Code |
 | **8 9 0 + ´** | Desktops 1 to 5 |
 | **I** | Zoom |
 | **O P Å ¨** | Focus ← ↓ ↑ → (↑ and ↓ step through layers where no window lies that way) |
@@ -73,8 +73,10 @@ cycled.
 | **'** | Dictation on or off |
 | thumb **C** | Start or stop a meeting recording |
 
-With the work monitors connected, **9 0** switch to its two desktops; **8 + ´**
-have no desktop action. Home and laptop-only keep **8 9 0 + ´**.
+With the work monitors connected, **9 0** switch to its two desktops.
+Home and laptop-only keep **8 9 0 + ´**. On the laptop alone, **V + 9**
+switches to desktop 2 and **V + R** opens or focuses T3 Code there.
+**V + 4** reaches Outlook on desktop 6.
 
 While the Charybdis Nano keyboard (USB `A8F8:1832`) is connected, the layout
 pauses and keeps English (US). Its Tab thumb is the Charybdis's Apps key,
@@ -91,7 +93,7 @@ App keys focus the app, cycle its windows, or start it.
 | Apps + | does |
 |---|---|
 | Apps **Q** | Terminal |
-| Apps **W** | Browser |
+| Apps **W** | Edge |
 | Apps **F** | Outlook |
 | Apps **P** | Teams |
 | Apps **B** | Files |
@@ -100,11 +102,8 @@ App keys focus the app, cycle its windows, or start it.
 | Apps **U** | Desk 3 |
 | Apps **Y** | Desk 4 |
 | Apps **'** | Desk 5 |
-| Apps **A** | Code |
 | Apps **R** | Notepad |
-| Apps **S** | Excel |
-| Apps **T** | Word |
-| Apps **G** | PowerPoint |
+| Apps **T** | T3 Code |
 | Apps **M** | Zoom |
 | Apps **N** | Focus ← |
 | Apps **E** | Focus ↓ |
@@ -120,7 +119,7 @@ App keys focus the app, cycle its windows, or start it.
 | Apps **/** | Dictate toggle |
 | Apps **Space** | Record |
 
-At work, **Apps L** and **Apps U** switch to the first and second desktops;
+At work, **Apps L** and **Apps U** switch to the first and second desktops.
 **Apps J**, **Apps Y** and **Apps '** have no desktop action. The key map and
 pager hints follow the connected setup.
 

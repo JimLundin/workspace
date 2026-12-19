@@ -14,15 +14,20 @@ by physical size. Any other set of monitors counts as the laptop alone.
 Desktops count from the first in Task View. An app can have several places;
 its windows fill them in order and any beyond the last share that place.
 
-| Setup | Screens besides the laptop | Desktop 1 | Desktop 2 | Desktop 3 | Desktop 4 | Desktop 5 | Desktop 6 |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Laptop only (two side by side, then layers) | None | Claude | Terminal | Edge | Teams | Outlook | Others |
-| Home | 3840×2160 (MAIN) | Laptop: Claude. MAIN: Edge | MAIN: Terminal. Laptop: Teams | MAIN: others. Laptop: Outlook | | | |
-| Work | 2560×1440 (ABOVE), 1440×2560 (SIDE) | ABOVE: Edge. Laptop: Claude. SIDE: Terminal, its windows stacked | ABOVE: Outlook. Laptop: Teams. SIDE: others | | | | |
+| Setup | Screens besides the laptop | Desktop 1 | Desktop 2 | Desktop 3 | Desktop 4 | Desktop 5 | Desktop 6 | Desktop 7 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Laptop only (two side by side, then layers) | None | Claude | T3 Code | Terminal | Edge | Teams | Outlook | Others |
+| Home | 3840×2160 (MAIN) | Laptop: Claude. MAIN: Edge | MAIN: T3 Code. Laptop: Teams | MAIN: Terminal and others. Laptop: Outlook | | | | |
+| Work | 2560×1440 (ABOVE), 1440×2560 (SIDE) | ABOVE: Edge. Laptop: Claude. SIDE: T3 Code | ABOVE: Outlook. Laptop: Teams. SIDE: Terminal and others | | | | | |
 
 `desktop/placement.py` declares these places. Every app a layout doesn't name
 goes to its place for others, where the windows of all such apps share the
 region in their stable order, so an undeclared app never adds a desktop.
+
+The installed T3 Code PWA has its own Windows app ID. Workspace uses it to
+identify the window and to launch the app from Windows AppsFolder. A regular
+Edge tab showing T3 Code stays with Edge. Use **Apps T** on the Charybdis or
+**V + R** on the laptop to reach the PWA in any setup.
 
 Work's two desktop shortcuts sit under the index and middle fingers:
 **Apps L/U** on the Charybdis, **9/0** on the laptop's Apps layer. Home and

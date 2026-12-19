@@ -147,7 +147,7 @@ class Installed:
 
 @dataclass(frozen=True, slots=True)
 class PinnedWeb:
-    slot: Literal["outlook", "teams"]
+    slot: Literal["outlook", "teams", "t3-code"]
 
 
 @dataclass(frozen=True, slots=True)

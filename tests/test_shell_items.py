@@ -33,10 +33,16 @@ from winapi.tray_host import (
 WEB_APPS: WebApps = frozendict(
     {
         PinnedApp.OUTLOOK: WebApp(
-            "Mail", "https://mail.example/", "Edge.mail.example_/", "mail"
+            "Mail",
+            ("edge", "https://mail.example/"),
+            "Edge.mail.example_/",
+            "mail",
         ),
         PinnedApp.TEAMS: WebApp(
-            "Chat", "https://chat.example/", "Edge.chat.example_/", "chat"
+            "Chat",
+            ("edge", "https://chat.example/"),
+            "Edge.chat.example_/",
+            "chat",
         ),
     }
 )
